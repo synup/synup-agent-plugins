@@ -1,7 +1,12 @@
 {
   "name": "synup",
+  "displayName": "Synup",
   "version": "1.0.0",
-  "description": "Manage local listings, reviews, posts and rankings for every client and location in Synup, and build on Synup's API and webhooks.",
+  "description": "Manage local listings, reviews, posts and rankings for every client and location in Synup, and build on Synup's API and webhooks",
+  "shortDescription": "Listings, reviews, posts and rankings",
+  "setup": {
+    "notice": "Requires a Synup plan that includes the Developer API, or a Synup free trial."
+  },
   "author": {
     "name": "Synup",
     "email": "support@synup.com"
@@ -22,5 +27,5 @@
     "webhooks"
   ],
   "logo": "assets/logo.svg",
-  "mcpServers": "mcp.json"
+  "mcpServers": "./mcp.json"
 }
