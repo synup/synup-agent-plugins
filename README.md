@@ -1,6 +1,6 @@
-# Synup for Cursor, Antigravity, Devin, Cline and other AI tools
+# Synup for Cursor, Claude Code, Antigravity, Devin, Cline and other AI tools
 
-[Synup](https://www.synup.com) helps agencies and multi-location businesses keep their business listings accurate across directories, answer reviews, publish posts to Google and social networks, and track how they rank in local search. This repository connects AI tools to your Synup account: one plugin that Cursor, Google Antigravity and Devin each install, an extension for Gemini CLI, install notes for Cline, and Synup's entry for the official MCP Registry.
+[Synup](https://www.synup.com) helps agencies and multi-location businesses keep their business listings accurate across directories, answer reviews, publish posts to Google and social networks, and track how they rank in local search. This repository connects AI tools to your Synup account: one plugin that works in Cursor, Claude Code, Google Antigravity and Devin, an extension for Gemini CLI, install notes for Cline, and Synup's entry for the official MCP Registry.
 
 The plugin adds two things to your AI tool:
 
@@ -17,10 +17,31 @@ The plugin is configuration and instructions only. Nothing in it runs on your ma
 1. In Cursor, open the Marketplace, search for **Synup** and install it.
 2. In Cursor's MCP settings, **synup** shows as needing sign-in. Click the sign-in button next to it. Cursor also asks the first time its agent needs Synup.
 3. Your browser opens Synup's sign-in page. Sign in, choose the workspace Cursor should use (if you belong to more than one), and click **Agree & Allow Access**.
-   - **List tools upfront** is your choice. Ticked, Cursor sees every Synup action at once. Unticked, it sees five tools that look actions up. Cursor works either way.
+   - **List tools upfront** is your choice. Ticked, Cursor sees every Synup action at once. Unticked, it can find actions as needed. Cursor works either way.
 4. Back in Cursor, Synup shows as connected.
 
 Cursor never sees your Synup password. To disconnect, open **Developer → MCP Connections** in Synup and click **Revoke** next to Cursor.
+
+## Connect Claude to Synup
+
+For Claude on the web, open the [Synup connector](https://claude.ai/directory/synup), connect your account and select your workspace. Try “How many unanswered reviews does my client have?” to check the connection. The connector gives Claude the tools. The plugin also includes the three skills above.
+
+## Use in Claude Code
+
+1. Get a copy of this repository and start Claude Code with the plugin loaded:
+
+   ```bash
+   git clone https://github.com/synup/synup-agent-plugins
+   claude --plugin-dir ./synup-agent-plugins
+   ```
+
+   `--plugin-dir` loads the plugin for that session only, so pass it each time you start Claude Code.
+2. Type `/mcp`, choose the **synup** server and pick **Authenticate**. Sign in to Synup, select the workspace and approve access in the browser.
+3. To test it, ask "List my Synup clients". This only reads data.
+
+Claude picks up the three skills when your request matches one. You can also call one yourself, for example `/synup:synup-workflows`.
+
+If you change the plugin, check it with `claude plugin validate ./synup-agent-plugins`.
 
 ## Install in Google Antigravity
 
@@ -34,7 +55,7 @@ Cursor never sees your Synup password. To disconnect, open **Developer → MCP C
 2. Start the sign-in:
    - **CLI:** type `/mcp`, choose **synup_synup** and pick **Restart**. Antigravity opens Synup's sign-in in your browser.
    - **App:** open **Customizations → Installed**. Under **MCP Servers**, click **Authenticate** next to Synup.
-3. Sign in to Synup in your browser as above. Antigravity then shows a code. Paste it where Antigravity asks for the authorization code (in the CLI, the terminal) and confirm.
+3. Sign in to Synup, select the workspace and approve access in the browser. Antigravity then shows a code. Paste it where Antigravity asks for the authorization code (in the CLI, the terminal) and confirm.
 
 Synup then shows as authenticated, with its tools listed. If the CLI says Synup isn't connected even though the plugin is installed, open `/mcp` and pick **Restart** on **synup_synup**: the CLI can skip plugin servers while it's still loading your Google sign-in.
 
@@ -118,9 +139,11 @@ Writing code:
 | Path | What it does |
 | --- | --- |
 | `.cursor-plugin/plugin.json` | The plugin's name, description and logo for Cursor |
+| `.claude-plugin/plugin.json` | The plugin's name, version and description for Claude Code |
 | `.antigravity-plugin/plugin.json` | The same for Google Antigravity, with starter prompts |
 | `.devin-plugin/plugin.json` | The same for Devin |
 | `mcp.json` | Connects Cursor and Devin to `https://ai.synup.com/mcp`; you sign in through your browser |
+| `.mcp.json` | The same connection for Claude Code |
 | `mcp_config.json` | The same connection for Antigravity |
 | `gemini-extension.json` | The Gemini CLI extension: the same connection |
 | `skills/synup-workflows/SKILL.md` | How the agent finds and uses Synup's tools, and when it must ask you first |

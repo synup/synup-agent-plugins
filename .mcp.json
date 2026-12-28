@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "synup": {
+      "type": "http",
+      "url": "https://ai.synup.com/mcp"
+    }
+  }
+}
