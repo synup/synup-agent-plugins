@@ -28,14 +28,7 @@ For Claude on the web, open the [Synup connector](https://claude.ai/directory/sy
 
 ## Use in Claude Code
 
-1. Get a copy of this repository and start Claude Code with the plugin loaded:
-
-   ```bash
-   git clone https://github.com/synup/synup-agent-plugins
-   claude --plugin-dir ./synup-agent-plugins
-   ```
-
-   `--plugin-dir` loads the plugin for that session only, so pass it each time you start Claude Code.
+1. Get a copy of the [synup/synup-agent-plugins](https://github.com/synup/synup-agent-plugins) folder and review its contents. Start Claude Code with the `--plugin-dir` flag set to the folder's local path. The flag loads the plugin for that session only, so pass it each time you start Claude Code. See the [Claude Code plugin installation guide](https://code.claude.com/docs/en/plugins/install) for details.
 2. Type `/mcp`, choose the **synup** server and pick **Authenticate**. Sign in to Synup, select the workspace and approve access in the browser.
 3. To test it, ask "List my Synup clients". This only reads data.
 
@@ -45,13 +38,7 @@ If you change the plugin, check it with `claude plugin validate ./synup-agent-pl
 
 ## Install in Google Antigravity
 
-1. Install the plugin from the Antigravity CLI:
-
-   ```bash
-   agy plugin install https://github.com/synup/synup-agent-plugins
-   ```
-
-   It works in the Antigravity app, IDE and CLI.
+1. Follow the [Antigravity CLI plugin instructions](https://antigravity.google/docs/plugins/?tab=cli) and use the GitHub URL of the [Synup plugin repository](https://github.com/synup/synup-agent-plugins) as the plugin source. It works in the Antigravity app, IDE and CLI.
 2. Start the sign-in:
    - **CLI:** type `/mcp`, choose **synup_synup** and pick **Restart**. Antigravity opens Synup's sign-in in your browser.
    - **App:** open **Customizations → Installed**. Under **MCP Servers**, click **Authenticate** next to Synup.
@@ -61,13 +48,7 @@ Synup then shows as authenticated, with its tools listed. If the CLI says Synup 
 
 ## Install in Devin
 
-1. Install the plugin from the Devin CLI:
-
-   ```bash
-   devin plugins install synup/synup-agent-plugins
-   ```
-
-   It works in the Devin CLI and Devin Desktop.
+1. In the Devin CLI, use the `plugins install` subcommand. The plugin source is the owner and repository name, [synup/synup-agent-plugins](https://github.com/synup/synup-agent-plugins). It works in the Devin CLI and Devin Desktop.
 2. The first time Devin uses Synup, it opens your browser to sign in to Synup as above.
 
 To use Synup in Devin's cloud sessions, connect it in Devin's web app:
@@ -90,9 +71,7 @@ Or ask Cline to "set up the Synup MCP server from https://github.com/synup/synup
 
 ## Install in Gemini CLI
 
-```bash
-gemini extensions install https://github.com/synup/synup-agent-plugins
-```
+Follow the [Gemini CLI extension instructions](https://geminicli.com/docs/extensions/) and use the GitHub URL of the [Synup extension repository](https://github.com/synup/synup-agent-plugins) as the source.
 
 Then run `/mcp auth synup` in Gemini CLI and sign in to Synup in your browser.
 
