@@ -104,9 +104,7 @@ Point it at `https://ai.synup.com/mcp` (Streamable HTTP). Sign-in uses OAuth 2.1
 
 The three skills also install on their own into agents that read Agent Skills, such as Claude Code, Codex, Cursor and OpenClaw:
 
-```bash
-npx skills add synup/synup-agent-plugins
-```
+Follow the [Skills CLI installation instructions](https://skills.sh/docs/cli) and use `synup/synup-agent-plugins` as the source.
 
 [![skills.sh](https://skills.sh/b/synup/synup-agent-plugins)](https://skills.sh/synup/synup-agent-plugins)
 

@@ -4,10 +4,6 @@ description: Use when writing, reviewing or debugging code that calls Synup's RE
 metadata:
   openclaw:
     homepage: https://synup.com/developers/
-    envVars:
-      - name: SYNUP_API_KEY
-        required: false
-        description: Synup API key used by the code examples, created under Developer → API Keys in Synup. The skill itself needs no key.
 ---
 
 # Synup API
@@ -30,7 +26,8 @@ Don't take descriptions from the raw spec at `https://ai.synup.com/api/docs/v1`:
 - Create a key in Synup under **Developer → API Keys**. Keys start with `sy_`, are shown in full only once, and expire after 30, 90 (the default) or 365 days. An expired key gets `401`.
 - Send the key on every request: `Authorization: Bearer sy_...`
 - Choose the narrowest key that works. Access is **Read-only**, **Full access** or **Custom** (none, read, or read and write per area). Client access is **All clients** or **Specific clients**; a key limited to specific clients gets `403` for any other client. Each endpoint's page names the scope it needs, such as `reviews:read`.
-- Keep keys out of source code. Read the key from an environment variable such as `SYNUP_API_KEY` or from a secret manager, and never log it.
+- Keep keys out of source code, browser code and this plugin. The user's own server loads the key at runtime from its secret manager or protected deployment configuration, then passes it to the code that calls Synup.
+- Never log or print a key, and never ask for one in chat. If a user shares a key in chat, don't repeat it. Tell them to revoke it and create a new one.
 - The REST API needs a Synup plan that includes the Developer API. A free-trial workspace can use the MCP server but gets refused here.
 
 ## Responses and paging
@@ -84,16 +81,17 @@ Every error body has an `error` field, and some add more detail:
 
 ## Example: every review for one location (TypeScript)
 
+Call `allReviews` from server-side code, passing the key your server loaded at runtime. A missing or empty key throws before any request is sent.
+
 ```ts
 const BASE = "https://ai.synup.com/api/v1";
-const KEY = process.env.SYNUP_API_KEY;
-if (!KEY) throw new Error("Set SYNUP_API_KEY");
 
-async function synup(path: string, params: Record<string, string> = {}) {
+async function synup(apiKey: string, path: string, params: Record<string, string> = {}) {
+  if (!apiKey) throw new Error("Synup API key is missing");
   const url = new URL(BASE + path);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
   for (let attempt = 1; ; attempt++) {
-    const res = await fetch(url, { headers: { Authorization: `Bearer ${KEY}` } });
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${apiKey}` } });
     if (res.status === 429 && attempt <= 5) {
       const waitSeconds = Number(res.headers.get("Retry-After") ?? "60");
       await new Promise((resolve) => setTimeout(resolve, waitSeconds * 1000));
@@ -105,11 +103,11 @@ async function synup(path: string, params: Record<string, string> = {}) {
   }
 }
 
-export async function allReviews(clientId: string, locationId: string) {
+export async function allReviews(apiKey: string, clientId: string, locationId: string) {
   const reviews = [];
   let cursor: string | null = null;
   do {
-    const { data } = await synup("/reviews", {
+    const { data } = await synup(apiKey, "/reviews", {
       clientId,
       locationId,
       limit: "100",
