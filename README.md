@@ -111,6 +111,21 @@ Writing code:
 - Your AI tool can see and do only what you can in that workspace, under your role and client access.
 - Changes made through your AI tool are real: a review reply is posted publicly, and a post goes out on the dates it's given. Synup's Autonomy settings (Automatic, Ask first, Off) govern Synup's own assistant, Sydekick, not other AI tools. Read what the agent proposes before you approve it.
 
+## Data handling
+
+The plugin connects your AI tool to Synup's authenticated MCP server at `https://ai.synup.com/mcp`. What gets sent and stored depends on your permissions and what you ask for.
+
+- **When you read a record**, Synup receives the request and returns the results to your AI tool. These can include business information, contact details, reviews and content.
+- **When you save a change**, Synup stores the records you create or edit, such as location details, drafts and scheduled posts. They live in your workspace and can remain there after the chat ends or is deleted.
+- **When you publish a post or review reply**, Synup may send it to a connected third-party platform, such as Google or Facebook.
+- **When you use the API skill**, it tells your AI tool to fetch public documentation from `synup.com/developers/`. This is separate from the MCP connection to your workspace. Its example code runs in your own app, which manages its own Synup API key.
+- **When you use the webhooks skill**, it shows how your server verifies incoming deliveries with a signing secret.
+- **When you set up a webhook endpoint**, Synup sends events to that URL. New endpoints receive all live events by default, which can include reviewer names and review text. Select only the events you need.
+
+Keep API keys and webhook secrets in your application or secret manager. Never share them in chat.
+
+See Synup's [Privacy Policy](https://synup.com/privacy-policy) and [Data Processing Agreement](https://synup.com/dpa) for how Synup handles and retains data.
+
 ## What's in this repository
 
 | Path | What it does |
